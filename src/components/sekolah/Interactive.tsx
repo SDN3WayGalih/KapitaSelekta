@@ -157,11 +157,18 @@ export type NewsItem = {
   categoryLabel: string
   thumbClass: string
   excerpt?: string
+  imageUrl?: string | null
   slug?: string
 }
 
 /** Grid berita dengan tab filter kategori */
-export function NewsTabs({ news }: { news: NewsItem[] }) {
+export function NewsTabs({
+  news,
+  showImages = false,
+}: {
+  news: NewsItem[]
+  showImages?: boolean
+}) {
   const [filter, setFilter] = useState<string>('all')
 
   const categories = [
@@ -197,6 +204,9 @@ export function NewsTabs({ news }: { news: NewsItem[] }) {
             key={`${n.title}-${n.date}`}
           >
             <div className={`news-thumb ${n.thumbClass}`}>
+              {showImages && n.imageUrl ? (
+                <img alt={n.title} className="news-thumb-image" src={n.imageUrl} />
+              ) : null}
               <span className="news-cat">{n.categoryLabel}</span>
             </div>
             <div className="news-body">

@@ -29,6 +29,9 @@ export default async function BeritaPage() {
           {featured ? (
             <div className="news-featured">
               <div className={`news-featured-thumb ${featured.thumbClass}`}>
+                {featured.imageUrl ? (
+                  <img alt={featured.title} className="news-thumb-image" src={featured.imageUrl} />
+                ) : null}
                 <span className="news-cat">{featured.categoryLabel}</span>
               </div>
               <div className="news-featured-body">
@@ -46,7 +49,7 @@ export default async function BeritaPage() {
           )}
 
           {rest.length > 0 ? (
-            <NewsTabs news={rest} />
+            <NewsTabs news={rest} showImages />
           ) : (
             <div className="center">
               <p style={{ color: 'var(--gray)' }}>

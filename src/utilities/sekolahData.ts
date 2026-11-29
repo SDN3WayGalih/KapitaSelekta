@@ -144,6 +144,7 @@ export type BeritaDetail = {
   readTime: string
   excerpt: string
   thumbClass: string
+  imageUrl?: string | null
   paragraphs: string[]
   subheadings?: { title: string; content: string[] }[]
   keyPoints?: string[]
@@ -407,6 +408,7 @@ export async function getBerita(limit = 9, useFallback = true): Promise<NewsItem
     const payload = await getClient()
     const { docs } = await payload.find({
       collection: 'posts',
+      depth: 1,
       draft: false,
       limit,
       overrideAccess: false,
@@ -425,6 +427,7 @@ export async function getBerita(limit = 9, useFallback = true): Promise<NewsItem
               : 'Berita',
         date: formatTanggalPenuh(post.publishedAt),
         excerpt: post.excerpt ?? undefined,
+        imageUrl: mediaUrl(post.heroImage, 'thumbnail'),
         slug: post.slug ?? undefined,
         thumbClass: `thumb-${(i % 3) + 1}`,
         title: post.title,
@@ -453,6 +456,7 @@ export async function getBeritaBySlug(slug: string, useFallback = true): Promise
     const payload = await getClient()
     const { docs } = await payload.find({
       collection: 'posts',
+      depth: 1,
       draft: false,
       limit: 1,
       overrideAccess: false,
@@ -496,6 +500,7 @@ export async function getBeritaBySlug(slug: string, useFallback = true): Promise
         readTime: '3 menit baca',
         excerpt: post.excerpt ?? '',
         thumbClass: 'thumb-1',
+        imageUrl: mediaUrl(post.heroImage, 'thumbnail'),
         paragraphs: extractedParagraphs.length > 0 ? extractedParagraphs : [post.excerpt || ''],
         tags: [catLabel, 'SDN 3 Way Galih'],
       }

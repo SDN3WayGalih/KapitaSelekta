@@ -116,10 +116,14 @@ export default async function BeritaDetailPage({ params }: Props) {
           <article className="article-content-wrapper">
             {/* Visual Header Banner */}
             <div className={`article-visual-card ${detail.thumbClass}`}>
-              <div className="article-visual-overlay">
-                <SchoolIcon size={64} className="article-visual-icon" />
-                <span className="article-visual-badge">Publikasi Resmi SDN 3 Way Galih</span>
-              </div>
+              {detail.imageUrl ? (
+                <img alt={detail.title} className="article-visual-image" src={detail.imageUrl} />
+              ) : (
+                <div className="article-visual-overlay">
+                  <SchoolIcon size={64} className="article-visual-icon" />
+                  <span className="article-visual-badge">Publikasi Resmi SDN 3 Way Galih</span>
+                </div>
+              )}
             </div>
 
             {/* Paragraf Lead / Ringkasan */}
@@ -266,6 +270,9 @@ export default async function BeritaDetailPage({ params }: Props) {
             {relatedNews.map((n) => (
               <Reveal key={n.slug} className="news-card">
                 <div className={`news-thumb ${n.thumbClass}`}>
+                  {n.imageUrl ? (
+                    <img alt={n.title} className="news-thumb-image" src={n.imageUrl} />
+                  ) : null}
                   <span className="news-cat">{n.categoryLabel}</span>
                 </div>
                 <div className="news-body">

@@ -256,7 +256,7 @@ export default async function BerandaPage() {
             <h2>Berita & Kegiatan Sekolah</h2>
             <p className="section-subtitle">Informasi seputar aktivitas belajar, prestasi lomba, dan pengumuman sekolah.</p>
           </div>
-          <NewsTabs news={newsItems} />
+          <NewsTabs news={newsItems} showImages />
         </div>
       </section>
 
