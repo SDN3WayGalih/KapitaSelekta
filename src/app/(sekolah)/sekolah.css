@@ -559,7 +559,7 @@ a { text-decoration: none; color: inherit; }
 }
 .bagan-foto {
   width: 44px; height: 44px; flex: none; border-radius: 50%;
-  object-position: 50% 12%; border: 2px solid var(--gold);
+  object-position: 50% 35%; border: 2px solid var(--gold);
 }
 .bagan-kepala .bagan-body { flex-direction: column; text-align: center; padding: 14px 12px; }
 .bagan-kepala .bagan-foto { width: 88px; height: 88px; }
@@ -657,7 +657,7 @@ a { text-decoration: none; color: inherit; }
 }
 .pegawai-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(22,38,92,0.14); }
 .pegawai-foto { display: block; object-fit: cover; background: var(--light); }
-.pegawai-card > .pegawai-foto { width: 100%; aspect-ratio: 4 / 5; object-position: 50% 15%; }
+.pegawai-card > .pegawai-foto { width: 100%; aspect-ratio: 4 / 5; object-position: 50% 30%; }
 .pegawai-foto-inisial {
   display: flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
@@ -1593,7 +1593,11 @@ textarea:focus-visible {
 }
 .hero-inner-solo { grid-template-columns: 1fr; min-height: 520px; align-content: center; }
 .hero-inner-solo .hero-desc { max-width: 560px; }
-.photo-circle-img { object-fit: cover; object-position: 50% 12%; display: block; }
+.photo-circle-img { object-fit: cover; object-position: 50% 30%; display: block; }
+/* Foto sambutan potret penuh: zoom ke kepala dan bahu (kepala ada di sekitar 30-45% tinggi foto). */
+@supports (object-view-box: inset(0)) {
+  .photo-circle-img { object-view-box: inset(25% 13% 36% 17%); object-position: 50% 50%; }
+}
 
 /* Sambutan: paragraf terpisah + tautan "Baca selengkapnya" */
 .sambutan-text blockquote p { margin: 0 0 12px; }

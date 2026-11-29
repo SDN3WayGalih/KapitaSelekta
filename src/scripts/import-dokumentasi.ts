@@ -58,7 +58,7 @@ const DESKRIPSI: Record<string, string> = {
 }
 
 // Foto kepala sekolah sudah diunggah manual lewat admin (Kepsek.jpg)
-const LEWATI = new Set(['Kepsek.jpg'])
+const LEWATI = new Set<string>()
 
 function rapikan(file: string) {
   const nama = file.replace(/\.[^.]+$/, '').replace(/\s+/g, ' ').trim()

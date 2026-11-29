@@ -8,6 +8,7 @@
 import 'dotenv/config'
 import { getPayload } from 'payload'
 import configPromise from '../payload.config'
+import { petaMedia } from './_petaMedia'
 
 const ctx = { disableRevalidate: true }
 
@@ -74,13 +75,11 @@ const GALERI: [string, string, string][] = [
 ]
 
 const FOTO_SAMBUTAN = 'Kepsek.jpg'
-const FOTO_BERANDA = 'img-6263.jpg'
 
 async function run() {
   const payload = await getPayload({ config: configPromise })
 
-  const semua = await payload.find({ collection: 'media', limit: 500, depth: 0, pagination: false })
-  const idDari = new Map(semua.docs.map((m) => [m.filename ?? '', m.id]))
+  const idDari = await petaMedia(payload)
   const cari = (file: string | null) => {
     if (!file) return null
     const id = idDari.get(file)
@@ -98,7 +97,6 @@ async function run() {
     data: {
       struktur: STRUKTUR.map(([name, position, f]) => ({ name, position, photo: cari(f) })),
       sambutanPhoto: cari(FOTO_SAMBUTAN),
-      heroImage: cari(FOTO_BERANDA),
     },
     context: ctx,
   })

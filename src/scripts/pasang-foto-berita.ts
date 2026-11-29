@@ -8,12 +8,13 @@
 import 'dotenv/config'
 import { getPayload } from 'payload'
 import configPromise from '../payload.config'
+import { petaMedia } from './_petaMedia'
 
 const ctx = { disableRevalidate: true }
 
 /** [slug berita, file foto di Media] */
 const FOTO_BERITA: [string, string][] = [
-  ['tim-futsal-melaju-final', 'futsal.jpg'],
+  ['tim-futsal-melaju-final', '844a9157-473d-45fd-8f82-d8c3de745963-3186-000000b278949629.jpg'],
   ['semarak-lomba-17-agustus', 'lomba-17-agustus-2026.jpg'],
   ['jadwal-ppdb-diumumkan', 'img-6261.jpg'],
   ['upacara-bendera-perdana', 'upacra-17-dilapangan-desa-waygalih.jpg'],
@@ -24,8 +25,7 @@ const FOTO_BERITA: [string, string][] = [
 async function run() {
   const payload = await getPayload({ config: configPromise })
 
-  const semua = await payload.find({ collection: 'media', limit: 500, depth: 0, pagination: false })
-  const idDari = new Map(semua.docs.map((m) => [m.filename ?? '', m.id]))
+  const idDari = await petaMedia(payload)
 
   // Validasi dulu semua nama file sebelum menulis apa pun
   for (const [, file] of FOTO_BERITA) {

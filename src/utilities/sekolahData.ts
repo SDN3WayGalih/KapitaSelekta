@@ -120,7 +120,14 @@ function mediaUrl(media: unknown, size?: string): string | null {
       : m.mimeType?.startsWith('image/') || m.mimeType === 'application/pdf'
         ? 'image'
         : 'raw'
-    const transformation = size && resourceType === 'image' ? '/w_1400,c_limit,q_auto,f_auto/' : '/'
+    // 'wajah': potret orang. Cloudinary mengenali wajah lalu memotong kepala dan bahu secara konsisten
+    // (foto aslinya beragam: ada yang potret penuh dengan banyak dinding, ada yang sudah dekat).
+    const transformation =
+      size === 'wajah' && resourceType === 'image'
+        ? '/c_thumb,g_face,w_800,h_1000,z_0.5,q_auto,f_auto/'
+        : size && resourceType === 'image'
+          ? '/w_1400,c_limit,q_auto,f_auto/'
+          : '/'
     const extension = m.mimeType === 'application/pdf' && !/\.pdf$/i.test(m.cloudinaryPublicId) ? '.pdf' : ''
     return `https://res.cloudinary.com/${cloudName}/${resourceType}/upload${transformation}${m.cloudinaryPublicId}${extension}`
   }
@@ -947,7 +954,7 @@ export async function getProfilSekolah(): Promise<ProfilSekolahData | null> {
         struktur: global.struktur?.map((s) => ({
           name: s.name,
           position: s.position,
-          photoUrl: mediaUrl(s.photo, 'small'),
+          photoUrl: mediaUrl(s.photo, 'wajah'),
         })),
         topbarEmail: global.topbarEmail ?? undefined,
         topbarPhone: global.topbarPhone ?? undefined,
