@@ -382,13 +382,14 @@ pnpm start
 |---|---|
 | **Project Supabase paused**, semua query gagal | Supabase free tier auto-pause bila lama tidak aktif. Buka dashboard Supabase → **Restore project**. |
 | **`pnpm payload migrate` timeout / menggantung** | Dev server memegang lock database. Hentikan `pnpm dev` dulu, baru jalankan migrasi. |
-| **Migrasi bertanya konfirmasi "data loss will occur"** | Wajar saat dev mode sudah pernah `push` schema. Jawab `y`, atau jalankan `echo "y" \| pnpm payload migrate`. |
+| **Migrasi bertanya konfirmasi "data loss will occur"** | Wajar saat dev mode sudah pernah `push` schema. **Jangan pernah menjawab `y`** jika prompt menawarkan menghapus kolom — itu akan menghapus data. Cek dulu `git pull` dan `pnpm payload migrate:status`. |
 | **Error `Invariant: static generation store missing` saat seed** | Hook revalidate dipanggil di luar request Next.js. Seed sudah menangani ini via `context: { disableRevalidate: true }` — pastikan opsi itu ada saat menambah operasi create baru. |
 | **Halaman admin error hydration (Next 16)** | Sudah dimitigasi lewat `admin.suppressHydrationWarning: true` di `payload.config.ts`. Refresh penuh dengan `Ctrl + Shift + R`. |
 | **`Missing <html> and <body> tags in the root layout`** | Route group `(sekolah)` adalah root layout terpisah dan **wajib** punya `<html>` + `<body>`. Jangan dihapus dari `(sekolah)/layout.tsx`. |
+| **`ERR_PNPM_IGNORED_BUILDS`** | Jalankan `pnpm approve-builds`, atau pastikan `pnpm-workspace.yaml` memuat `allowBuilds: esbuild: true`. |
 | **Konten sudah diisi tapi tidak muncul** | Pastikan statusnya **Published**, bukan Draft. |
 | **Gambar tidak tampil** | Gambar harus di-upload lewat menu **Media** dulu, baru dipilih di field upload konten. |
-| **`ERR_PNPM_IGNORED_BUILDS`** | Jalankan `pnpm approve-builds`, atau pastikan `pnpm-workspace.yaml` memuat `allowBuilds: esbuild: true`. |
+| **Prompt saat `pnpm dev`: "You're about to delete/drop columns"** | Kode lokal lebih lama dari skema database. **Jawab `N` atau Ctrl+C** — menjawab `y` menghapus kolom & data. Lalu `git pull origin main`, `pnpm install`, `pnpm payload migrate`, dan jalankan ulang `pnpm dev`. |
 
 ---
 

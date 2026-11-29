@@ -121,6 +121,9 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
       max: Number(process.env.DATABASE_POOL_MAX || 5),
     },
+    // Jangan pernah push schema otomatis. Database dipakai bersama, jadi perubahan
+    // struktur wajib lewat migrasi (`pnpm payload migrate:create` lalu `pnpm payload migrate`).
+    push: false,
   }),
   // Urutan ini juga urutan menu di sidebar admin: konten sekolah dulu.
   collections: [Posts, Agenda, Galeri, Faq, Testimoni, Media, Pages, Categories, Users],
