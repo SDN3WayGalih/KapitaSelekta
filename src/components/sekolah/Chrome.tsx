@@ -3,56 +3,51 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
-import type { ProfilSekolahData } from '@/utilities/sekolahData'
 import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from './Interactive'
 
 
 import { ArrowUpIcon, ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from './Icons'
 
-export function TopbarContent({ profil }: { profil: ProfilSekolahData | null }) {
-  const phone = profil?.topbarPhone ?? '(0721) 123456'
-  const email = profil?.topbarEmail ?? 'info@sdn3waygalih.sch.id'
-  const ppdbUrl = profil?.ppdbUrl ?? 'https://sd.spmblampung.com'
-  const academicYear = new Date().getFullYear()
+const NAV_ITEMS = [
+  { href: '/', label: 'Beranda' },
+  { href: '/profil', label: 'Profil' },
+  { href: '/program', label: 'Program' },
+  { href: '/berita', label: 'Berita' },
+  { href: '/galeri', label: 'Galeri' },
+  { href: 'https://sd.spmblampung.com', label: 'PPDB', external: true},
+  { href: '/kontak', label: 'Kontak' },
+]
 
+export function Topbar() {
   return (
     <aside aria-label="Informasi kontak cepat" className="topbar">
       <div className="container topbar-inner">
         <div className="topbar-contact">
-          <a href={`tel:${phone.replace(/[^+\\d]/g, '')}`} className="topbar-link">
+          <a href="tel:0721123456" className="topbar-link">
             <PhoneIcon size={14} />
-            <span>{phone}</span>
+            <span>(0721) 123456</span>
           </a>
-          <a href={`mailto:${email}`} className="topbar-link">
+          <a href="mailto:info@sdn3waygalih.sch.id" className="topbar-link">
             <MailIcon size={14} />
-            <span>{email}</span>
+            <span>info@sdn3waygalih.sch.id</span>
           </a>
         </div>
         <a
-          href={ppdbUrl}
+          href="https://sd.spmblampung.com"
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-gold btn-sm"
         >
-          PPDB {academicYear} <ArrowUpRight size={14} style={{ marginLeft: 4 }} />
+          PPDB 2026 <ArrowUpRight size={14} style={{ marginLeft: 4 }} />
         </a>
       </div>
     </aside>
   )
 }
 
-export function Navbar({ ppdbUrl = 'https://sd.spmblampung.com' }: { ppdbUrl?: string }) {
+export function Navbar() {
   const pathname = usePathname()
-  const navItems = [
-    { href: '/', label: 'Beranda' },
-    { href: '/profil', label: 'Profil' },
-    { href: '/program', label: 'Program' },
-    { href: '/berita', label: 'Berita' },
-    { href: '/galeri', label: 'Galeri' },
-    { href: ppdbUrl, label: 'PPDB', external: true },
-    { href: '/kontak', label: 'Kontak' },
-  ]
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -79,7 +74,6 @@ export function Navbar({ ppdbUrl = 'https://sd.spmblampung.com' }: { ppdbUrl?: s
     <header className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar">
       <div className="container navbar-inner">
         <Link href="/" className="brand" aria-label="SDN 3 Way Galih - Beranda">
-          <div className="brand-logo" aria-hidden="true">SWG</div>
           <div className="brand-text">
             <strong>SDN 3 WAY GALIH</strong>
             <small>Sekolah Dasar Negeri</small>
@@ -90,7 +84,7 @@ export function Navbar({ ppdbUrl = 'https://sd.spmblampung.com' }: { ppdbUrl?: s
           className={`nav-menu${open ? ' open' : ''}`}
           id="navMenu"
         >
-          {navItems.map((item) => {
+          {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href
             return (
               <Link
@@ -125,33 +119,25 @@ export function Navbar({ ppdbUrl = 'https://sd.spmblampung.com' }: { ppdbUrl?: s
   )
 }
 
-export function FooterContent({ profil }: { profil: ProfilSekolahData | null }) {
-  const phone = profil?.topbarPhone ?? '(0721) 123456'
-  const email = profil?.topbarEmail ?? 'info@sdn3waygalih.sch.id'
-  const address = profil?.footerAddress ?? 'Jln. Desa nagaria No.Kel, Way Galih\\nKec. Tj. Bintang, Kabupaten Lampung Selatan, Lampung 35361'
-  const tagline = profil?.footerTagline ?? 'Mewujudkan peserta didik yang cerdas, berkarakter, dan berakhlak mulia.'
-  const ppdbUrl = profil?.ppdbUrl ?? 'https://sd.spmblampung.com'
-  const officeHours = profil?.officeHours ?? 'Senin - Jumat, 07.00 - 15.00 WIB'
-
+export function Footer() {
   return (
     <footer className="footer" id="kontak">
       <div className="container footer-inner reveal-group">
         <Reveal className="footer-col">
           <div className="brand">
-            <div className="brand-logo" aria-hidden="true">SWG</div>
             <div className="brand-text">
               <strong>SDN 3 WAY GALIH</strong>
               <small>Sekolah Dasar Negeri</small>
             </div>
           </div>
-          <p>{tagline}</p>
+          <p>Mewujudkan peserta didik yang cerdas, berkarakter, dan berakhlak mulia.</p>
         </Reveal>
         <Reveal className="footer-col">
           <h4>Tautan Cepat</h4>
           <Link href="/profil">Profil Sekolah</Link>
           <Link href="/program">Program Unggulan</Link>
           <Link href="/berita">Berita & Kegiatan</Link>
-          <Link href={ppdbUrl} target="_blank" rel="noopener noreferrer">
+          <Link href="https://sd.spmblampung.com" target="_blank" rel="noopener noreferrer">
             Informasi PPDB
           </Link>
           <Link href="/galeri">Dokumentasi Galeri</Link>
@@ -161,19 +147,23 @@ export function FooterContent({ profil }: { profil: ProfilSekolahData | null }) 
           <h4>Kontak Sekolah</h4>
           <p className="footer-contact-item">
             <MapPinIcon size={16} className="footer-icon" />
-            <span style={{ whiteSpace: 'pre-line' }}>{address}</span>
+            <span>
+              Jln. Desa nagaria No.Kel, Way Galih
+              <br />
+              Kec. Tj. Bintang, Kabupaten Lampung Selatan, Lampung 35361
+            </span>
           </p>
           <p className="footer-contact-item">
             <PhoneIcon size={16} className="footer-icon" />
-            <a href={`tel:${phone.replace(/[^+\\d]/g, '')}`}>{phone}</a>
+            <a href="tel:0721123456">(0721) 123456</a>
           </p>
           <p className="footer-contact-item">
             <MailIcon size={16} className="footer-icon" />
-            <a href={`mailto:${email}`}>{email}</a>
+            <a href="mailto:info@sdn3waygalih.sch.id">info@sdn3waygalih.sch.id</a>
           </p>
           <p className="footer-contact-item">
             <ClockIcon size={16} className="footer-icon" />
-            <span>{officeHours}</span>
+            <span>Senin - Jumat, 07.00 - 15.00 WIB</span>
           </p>
         </Reveal>
       </div>

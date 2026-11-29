@@ -7,8 +7,7 @@ import React from 'react'
 
 import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
-import { BackToTop, FooterContent, Navbar, TopbarContent } from '@/components/sekolah/Chrome'
-import { getProfilSekolah } from '@/utilities/sekolahData'
+import { BackToTop, Footer, Navbar, Topbar } from '@/components/sekolah/Chrome'
 import { RevealObserver } from '@/components/sekolah/Interactive'
 
 import './sekolah.css'
@@ -21,9 +20,7 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function SekolahRootLayout({ children }: { children: React.ReactNode }) {
-  const profil = await getProfilSekolah()
-
+export default function SekolahRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html className={cn(GeistSans.variable, GeistMono.variable)} lang="id" suppressHydrationWarning>
       <head>
@@ -33,10 +30,10 @@ export default async function SekolahRootLayout({ children }: { children: React.
       </head>
       <body>
         <Providers>
-          <TopbarContent profil={profil} />
-          <Navbar ppdbUrl={profil?.ppdbUrl ?? 'https://sd.spmblampung.com'} />
+          <Topbar />
+          <Navbar />
           <main>{children}</main>
-          <FooterContent profil={profil} />
+          <Footer />
           <BackToTop />
           <RevealObserver />
         </Providers>
