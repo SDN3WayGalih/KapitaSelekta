@@ -1358,3 +1358,212 @@ html {
 .item-card-grid__title {
   display: none;
 }
+
+
+/* Widget pengunjung website */
+.ta-metric--statis:hover {
+  border-color: var(--ta-border);
+  box-shadow: none;
+}
+
+.ta-pengunjung {
+  display: grid;
+  gap: 24px;
+
+  @media (max-width: 1280px) {
+    gap: 16px;
+  }
+}
+
+.ta-grafik {
+  padding: 24px;
+
+  @media (max-width: 640px) {
+    padding: 16px;
+  }
+}
+
+.ta-grafik__judul {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ta-text-strong);
+}
+
+.ta-grafik__batang {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 8px;
+  height: 180px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 0;
+  }
+}
+
+.ta-grafik__bar {
+  width: 100%;
+  max-width: 28px;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--ta-brand-500);
+}
+
+.ta-grafik__nilai {
+  margin-bottom: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ta-muted);
+}
+
+.ta-grafik__tgl {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  color: var(--ta-muted);
+
+  /* Layar sempit: tampilkan label tanggal selang-seling agar tidak bertumpuk */
+  @media (max-width: 768px) {
+    li:nth-child(even) > & {
+      visibility: hidden;
+    }
+  }
+}
+
+/* Tombol tampilkan kata sandi di halaman login */
+.ta-password-wrap {
+  position: relative;
+
+  input {
+    padding-right: 48px;
+  }
+}
+
+.ta-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ta-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: var(--ta-hover);
+    color: var(--ta-text-strong);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ta-focus-ring);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar: menu Dasbor + judul grup dibedakan dari isinya            */
+/* ------------------------------------------------------------------ */
+
+/* "Folder Media" (bawaan Payload) dipindah ke paling atas, supaya menu Dasbor
+   berada tepat di atas grup pertama (Konten Sekolah). */
+.nav__wrap > .browse-by-folder-button {
+  order: -1;
+}
+
+/* Menu "Dasbor" setara dengan judul grup: bentuk bar yang sama, tanpa panah */
+.nav__link.ta-nav-dasbor {
+  width: 100%;
+  min-height: 0;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: var(--ta-icon-tile);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ta-text-strong);
+
+  html[data-theme='dark'] & {
+    color: var(--ta-text-strong);
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--ta-icon-tile), var(--ta-text-strong) 8%);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ta-focus-ring);
+  }
+
+  // Sedang di dasbor: warna aktif seperti menu lain
+  &:has(.nav__link-indicator) {
+    background: var(--ta-active-bg);
+    color: var(--ta-active-text);
+
+    html[data-theme='dark'] & {
+      color: var(--ta-active-text);
+    }
+  }
+}
+
+/* Judul grup (dropdown) tampil sebagai bar berlatar, bukan teks biasa */
+.nav-group__toggle {
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: var(--ta-icon-tile);
+  transition: background-color 120ms ease;
+
+  // Sedikit lebih gelap/terang dari latar bar, berlaku di mode terang dan gelap
+  &:hover {
+    background: color-mix(in srgb, var(--ta-icon-tile), var(--ta-text-strong) 8%);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ta-focus-ring);
+  }
+
+  .nav-group__label {
+    font-weight: 600;
+    color: var(--ta-text-strong);
+  }
+
+  .nav-group__indicator,
+  svg {
+    color: var(--ta-text-strong);
+  }
+}
+
+/* Isi grup menjorok dengan garis di kiri agar terlihat sebagai anak menu */
+.nav-group__content {
+  margin-left: 12px;
+  padding-left: 8px;
+  border-left: 2px solid var(--ta-border);
+}
+

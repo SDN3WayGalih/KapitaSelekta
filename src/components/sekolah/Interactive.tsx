@@ -481,3 +481,23 @@ export function SambutanRingkas({ text, paragrafAwal = 2 }: { text: string; para
     </>
   )
 }
+
+/**
+ * Mencatat satu kunjungan ke website, sekali per sesi browser per hari.
+ * Tidak menampilkan apa pun.
+ */
+export function CatatKunjungan() {
+  useEffect(() => {
+    try {
+      const hariIni = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date())
+      const kunci = `kunjungan:${hariIni}`
+      if (sessionStorage.getItem(kunci)) return
+      sessionStorage.setItem(kunci, '1')
+    } catch {
+      // sessionStorage diblokir: tetap catat, paling banyak sekali per muat halaman
+    }
+    fetch('/api/kunjungan/catat', { keepalive: true, method: 'POST' }).catch(() => {})
+  }, [])
+
+  return null
+}

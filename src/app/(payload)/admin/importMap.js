@@ -27,10 +27,13 @@ import { RowLabel as RowLabel_ec255a65fa6fa8d1faeb09cf35284224 } from '@/Header/
 import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/RowLabel'
 import { Icon as Icon_e60daefd9ca0ae7722c67ce9a39e1dd6 } from '@/components/admin/Graphics'
 import { Logo as Logo_e60daefd9ca0ae7722c67ce9a39e1dd6 } from '@/components/admin/Graphics'
+import { default as default_fa450072484cffe079662f7cfe159a05 } from '@/components/admin/TampilkanPassword'
 import { default as default_1a7510af427896d367a49dbf838d2de6 } from '@/components/BeforeDashboard'
 import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
+import { default as default_18841808398050918347e565b546c024 } from '@/components/admin/KembaliKeDasbor'
 import { default as default_d0cb881f36519c10f0ef27536bf254d7 } from '@/components/admin/dashboard/Panduan'
 import { default as default_3ba5d02b7c2e83bc93afe6d3ddebced4 } from '@/components/admin/dashboard/Ringkasan'
+import { default as default_e56740edee645ae114551f30e0afa558 } from '@/components/admin/dashboard/Pengunjung'
 import { default as default_bbff445c783f561c04df9cec9f471822 } from '@/components/admin/dashboard/BeritaTerbaru'
 import { default as default_0eb51a62b4e79455280204fd108ddca4 } from '@/components/admin/dashboard/AgendaMendatang'
 import { default as default_f4af7d2e09682417843e76cfdf4fd772 } from '@/components/admin/dashboard/AksiCepat'
@@ -69,10 +72,13 @@ export const importMap = {
   "@/Footer/RowLabel#RowLabel": RowLabel_1f6ff6ff633e3695d348f4f3c58f1466,
   "@/components/admin/Graphics#Icon": Icon_e60daefd9ca0ae7722c67ce9a39e1dd6,
   "@/components/admin/Graphics#Logo": Logo_e60daefd9ca0ae7722c67ce9a39e1dd6,
+  "@/components/admin/TampilkanPassword#default": default_fa450072484cffe079662f7cfe159a05,
   "@/components/BeforeDashboard#default": default_1a7510af427896d367a49dbf838d2de6,
   "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
+  "@/components/admin/KembaliKeDasbor#default": default_18841808398050918347e565b546c024,
   "@/components/admin/dashboard/Panduan#default": default_d0cb881f36519c10f0ef27536bf254d7,
   "@/components/admin/dashboard/Ringkasan#default": default_3ba5d02b7c2e83bc93afe6d3ddebced4,
+  "@/components/admin/dashboard/Pengunjung#default": default_e56740edee645ae114551f30e0afa558,
   "@/components/admin/dashboard/BeritaTerbaru#default": default_bbff445c783f561c04df9cec9f471822,
   "@/components/admin/dashboard/AgendaMendatang#default": default_0eb51a62b4e79455280204fd108ddca4,
   "@/components/admin/dashboard/AksiCepat#default": default_f4af7d2e09682417843e76cfdf4fd772,

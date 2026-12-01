@@ -76,6 +76,7 @@ export interface Config {
     pages: Page;
     categories: Category;
     users: User;
+    kunjungan: Kunjungan;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -102,6 +103,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    kunjungan: KunjunganSelect<false> | KunjunganSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -133,6 +135,7 @@ export interface Config {
   widgets: {
     panduan: PanduanWidget;
     ringkasan: RingkasanWidget;
+    pengunjung: PengunjungWidget;
     'berita-terbaru': BeritaTerbaruWidget;
     'agenda-mendatang': AgendaMendatangWidget;
     'aksi-cepat': AksiCepatWidget;
@@ -907,6 +910,19 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Jumlah pengunjung website per hari (dicatat otomatis).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kunjungan".
+ */
+export interface Kunjungan {
+  id: number;
+  tanggal: string;
+  jumlah: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Teknis: mengarahkan alamat lama ke alamat baru.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1135,6 +1151,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'kunjungan';
+        value: number | Kunjungan;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1558,6 +1578,16 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kunjungan_select".
+ */
+export interface KunjunganSelect<T extends boolean = true> {
+  tanggal?: T;
+  jumlah?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2205,6 +2235,16 @@ export interface PanduanWidget {
  * via the `definition` "ringkasan_widget".
  */
 export interface RingkasanWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pengunjung_widget".
+ */
+export interface PengunjungWidget {
   data?: {
     [k: string]: unknown;
   };

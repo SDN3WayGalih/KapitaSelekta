@@ -70,3 +70,17 @@ export const IconWebsite = () => (
     <path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" />
   </Svg>
 )
+
+export const IconPengunjung = () => (
+  <Svg>
+    <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+    <circle cx="12" cy="12" r="3" />
+  </Svg>
+)
+
+export const IconGrafik = () => (
+  <Svg>
+    <path d="M4 4v15a1 1 0 0 0 1 1h15" />
+    <path d="M8 16v-4M12 16V8M16 16v-6" />
+  </Svg>
+)

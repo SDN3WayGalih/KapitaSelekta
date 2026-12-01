@@ -10,6 +10,7 @@ import { Agenda } from './collections/Agenda'
 import { Categories } from './collections/Categories'
 import { Faq } from './collections/Faq'
 import { Galeri } from './collections/Galeri'
+import { Kunjungan } from './collections/Kunjungan'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
@@ -44,7 +45,11 @@ export default buildConfig({
         Logo: '@/components/admin/Graphics#Logo',
       },
       beforeLogin: ['@/components/BeforeLogin'],
+      // Tombol mata untuk menampilkan kata sandi di halaman login
+      afterLogin: ['@/components/admin/TampilkanPassword'],
       beforeDashboard: ['@/components/BeforeDashboard'],
+      // Menu "Dasbor" paling atas di sidebar, selalu tampil (aktif saat sedang di dasbor)
+      beforeNavLinks: ['@/components/admin/KembaliKeDasbor'],
     },
     dashboard: {
       widgets: [
@@ -58,6 +63,12 @@ export default buildConfig({
           slug: 'ringkasan',
           Component: '@/components/admin/dashboard/Ringkasan',
           label: 'Ringkasan konten',
+          minWidth: 'medium',
+        },
+        {
+          slug: 'pengunjung',
+          Component: '@/components/admin/dashboard/Pengunjung',
+          label: 'Pengunjung website',
           minWidth: 'medium',
         },
         {
@@ -81,6 +92,7 @@ export default buildConfig({
       ],
       defaultLayout: [
         { widgetSlug: 'ringkasan', width: 'full' },
+        { widgetSlug: 'pengunjung', width: 'full' },
         { widgetSlug: 'berita-terbaru', width: 'large' },
         { widgetSlug: 'agenda-mendatang', width: 'small' },
         { widgetSlug: 'aksi-cepat', width: 'full' },
@@ -126,7 +138,7 @@ export default buildConfig({
     push: false,
   }),
   // Urutan ini juga urutan menu di sidebar admin: konten sekolah dulu.
-  collections: [Posts, Agenda, Galeri, Faq, Testimoni, Media, Pages, Categories, Users],
+  collections: [Posts, Agenda, Galeri, Faq, Testimoni, Media, Pages, Categories, Users, Kunjungan],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [ProfilSekolah, Ppdb, Header, Footer],
   plugins,
