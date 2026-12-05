@@ -24,13 +24,14 @@ export const Ppdb: GlobalConfig = {
       type: 'text',
       defaultValue: '2026/2027',
       label: 'Tahun Ajaran',
-      required: true,
+      admin: { hidden: true },
     },
     {
       name: 'bannerTitle',
       type: 'text',
       defaultValue: 'Penerimaan Peserta Didik Baru Tahun Ajaran 2026/2027 Telah Dibuka!',
       label: 'Judul Banner Beranda',
+      admin: { hidden: true },
     },
     {
       name: 'bannerDescription',
@@ -38,9 +39,21 @@ export const Ppdb: GlobalConfig = {
       defaultValue:
         'Daftarkan putra-putri Anda sekarang. Kuota terbatas, pendaftaran gratis dan mudah.',
       label: 'Deskripsi Banner Beranda',
+      admin: { hidden: true },
+    },
+    {
+      name: 'officialUrl',
+      type: 'text',
+      label: 'Tautan Situs PPDB Resmi (Redirect)',
+      defaultValue: 'https://sd.spmblampung.com',
+      admin: {
+        description:
+          'Tombol "Informasi PPDB" di website mengarah ke alamat ini. Isi dengan alamat lengkap, contoh: https://sd.spmblampung.com',
+      },
     },
     {
       type: 'tabs',
+      admin: { hidden: true },
       tabs: [
         {
           label: 'Alur Pendaftaran',
@@ -135,12 +148,6 @@ export const Ppdb: GlobalConfig = {
                 singular: 'Syarat',
                 plural: 'Syarat Pendaftaran',
               },
-            },
-            {
-              name: 'officialUrl',
-              type: 'text',
-              label: 'Tautan Situs PPDB Resmi',
-              defaultValue: 'https://sd.spmblampung.com',
             },
             {
               name: 'registrationForm',

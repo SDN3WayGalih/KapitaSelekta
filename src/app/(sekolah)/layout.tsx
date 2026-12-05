@@ -9,6 +9,7 @@ import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 import { BackToTop, Footer, Navbar, Topbar } from '@/components/sekolah/Chrome'
 import { CatatKunjungan, RevealObserver } from '@/components/sekolah/Interactive'
+import { getPpdb, getProfilSekolah } from '@/utilities/sekolahData'
 
 import './sekolah.css'
 
@@ -20,7 +21,15 @@ export const metadata: Metadata = {
   },
 }
 
-export default function SekolahRootLayout({ children }: { children: React.ReactNode }) {
+export default async function SekolahRootLayout({ children }: { children: React.ReactNode }) {
+  // Ambil tautan PPDB sekali di layout agar topbar, navbar, dan footer memakai
+  // alamat yang diatur admin (panel PPDB, field "Tautan Situs PPDB Resmi").
+  const [profil, ppdb] = await Promise.all([
+    getProfilSekolah().catch(() => null),
+    getPpdb(false).catch(() => null),
+  ])
+  const ppdbUrl = ppdb?.officialUrl ?? profil?.ppdbUrl ?? null
+
   return (
     <html className={cn(GeistSans.variable, GeistMono.variable)} lang="id" suppressHydrationWarning>
       <head>
@@ -30,10 +39,10 @@ export default function SekolahRootLayout({ children }: { children: React.ReactN
       </head>
       <body>
         <Providers>
-          <Topbar />
-          <Navbar />
+          <Topbar ppdbUrl={ppdbUrl} />
+          <Navbar ppdbUrl={ppdbUrl} />
           <main>{children}</main>
-          <Footer />
+          <Footer ppdbUrl={ppdbUrl} />
           <BackToTop />
           <RevealObserver />
           <CatatKunjungan />

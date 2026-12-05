@@ -15,11 +15,13 @@ const NAV_ITEMS = [
   { href: '/program', label: 'Program' },
   { href: '/berita', label: 'Berita' },
   { href: '/galeri', label: 'Galeri' },
-  { href: 'https://sd.spmblampung.com', label: 'PPDB', external: true},
   { href: '/kontak', label: 'Kontak' },
 ]
 
-export function Topbar() {
+/** Alamat PPDB cadangan bila admin belum mengisinya. */
+const PPDB_URL_DEFAULT = 'https://sd.spmblampung.com'
+
+export function Topbar({ ppdbUrl }: { ppdbUrl?: string | null }) {
   return (
     <aside aria-label="Informasi kontak cepat" className="topbar">
       <div className="container topbar-inner">
@@ -34,7 +36,7 @@ export function Topbar() {
           </a>
         </div>
         <a
-          href="https://sd.spmblampung.com"
+          href={ppdbUrl || PPDB_URL_DEFAULT}
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-gold btn-sm"
@@ -46,7 +48,7 @@ export function Topbar() {
   )
 }
 
-export function Navbar() {
+export function Navbar({ ppdbUrl }: { ppdbUrl?: string | null }) {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -90,13 +92,10 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
                 aria-current={isActive ? 'page' : undefined}
                 className={`nav-link${isActive ? ' active' : ''}`}
               >
                 {item.label}
-                {item.external && <ArrowUpRight size={14} style={{ marginLeft: 4 }} />}
               </Link>
             )
           })}
@@ -119,7 +118,7 @@ export function Navbar() {
   )
 }
 
-export function Footer() {
+export function Footer({ ppdbUrl }: { ppdbUrl?: string | null }) {
   return (
     <footer className="footer" id="kontak">
       <div className="container footer-inner reveal-group">
@@ -137,9 +136,9 @@ export function Footer() {
           <Link href="/profil">Profil Sekolah</Link>
           <Link href="/program">Program Unggulan</Link>
           <Link href="/berita">Berita & Kegiatan</Link>
-          <Link href="https://sd.spmblampung.com" target="_blank" rel="noopener noreferrer">
-            Informasi PPDB
-          </Link>
+          <a href={ppdbUrl || PPDB_URL_DEFAULT} target="_blank" rel="noopener noreferrer">
+            Informasi PPDB <ArrowUpRight size={13} style={{ marginLeft: 3 }} />
+          </a>
           <Link href="/galeri">Dokumentasi Galeri</Link>
           <Link href="/kontak">Hubungi Kami</Link>
         </Reveal>

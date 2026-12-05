@@ -77,6 +77,9 @@ const ramahAdmin: Plugin = (config) => ({
       admin: {
         ...c.admin,
         hideAPIURL: true,
+        // Grup "Lanjutan" berisi koleksi teknis (halaman tambahan, kategori,
+        // pengalihan, formulir, indeks pencarian) yang tidak dikelola admin sekolah.
+        ...(c.admin?.group === 'Lanjutan' && { hidden: true }),
         ...(label && { description: label.description }),
       },
     }
@@ -86,7 +89,12 @@ const ramahAdmin: Plugin = (config) => ({
     fields: formatTanggalIndonesia(g.fields),
     ...(g.slug === 'header' && { label: 'Menu Atas Website' }),
     ...(g.slug === 'footer' && { label: 'Bagian Bawah Website' }),
-    admin: { ...g.admin, hideAPIURL: true },
+    admin: {
+      ...g.admin,
+      hideAPIURL: true,
+      // Menu Atas & Bagian Bawah Website dikunci lewat kode, bukan panel admin.
+      ...(g.admin?.group === 'Lanjutan' && { hidden: true }),
+    },
   })),
 })
 

@@ -2,10 +2,10 @@ import type { WidgetServerProps } from 'payload'
 
 import React from 'react'
 
-import { IconAgenda, IconBerita, IconFaq, IconGaleri } from '../icons'
+import { IconAgenda, IconBerita, IconGaleri } from '../icons'
 
 type Kartu = {
-  slug: 'agenda' | 'faq' | 'galeri' | 'posts'
+  slug: 'agenda' | 'galeri' | 'posts'
   label: string
   icon: React.ReactNode
 }
@@ -14,7 +14,6 @@ const KARTU: Kartu[] = [
   { slug: 'posts', label: 'Berita & Kegiatan', icon: <IconBerita /> },
   { slug: 'agenda', label: 'Agenda Sekolah', icon: <IconAgenda /> },
   { slug: 'galeri', label: 'Foto Galeri', icon: <IconGaleri /> },
-  { slug: 'faq', label: 'FAQ', icon: <IconFaq /> },
 ]
 
 /** Kartu metrik gaya TailAdmin: jumlah konten terbit dan draft per koleksi. */

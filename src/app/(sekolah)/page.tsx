@@ -15,6 +15,7 @@ import {
   getAgenda,
   getBerita,
   getGaleri,
+  getPpdb,
   getProfilSekolah,
 } from '@/utilities/sekolahData'
 
@@ -120,11 +121,12 @@ const FALLBACK_AGENDA = [
 ]
 
 export default async function BerandaPage() {
-  const [profil, news, galeri, agendaList] = await Promise.all([
+  const [profil, news, galeri, agendaList, ppdb] = await Promise.all([
     getProfilSekolah(),
     getBerita(6),
     getGaleri(6),
     getAgenda(3),
+    getPpdb(false),
   ])
 
   const badges = profil?.badgeItems?.length ? profil.badgeItems : FALLBACK_BADGES
@@ -133,6 +135,10 @@ export default async function BerandaPage() {
     ? galeri.map((g) => ({ caption: g.caption, imageUrl: g.imageUrl, thumbUrl: g.thumbUrl }))
     : FALLBACK_GALLERY
   const agenda = agendaList.length ? agendaList : FALLBACK_AGENDA
+
+  // Tautan PPDB diatur admin lewat panel PPDB; nilai bawaan sama dengan perilaku sebelumnya.
+  const ppdbUrl =
+    ppdb?.officialUrl ?? profil?.ppdbUrl ?? 'https://sd.spmblampung.com'
 
   const heroTitle = profil?.heroTitle ?? 'SDN 3 Way Galih'
   const heroSubtitle = 'Sekolah Dasar Negeri Tanjung Bintang'
@@ -164,7 +170,7 @@ export default async function BerandaPage() {
               <Link className="btn btn-gold" href="/profil">
                 Profil Sekolah
               </Link>
-              <Link className="btn btn-outline-light" href="https://sd.spmblampung.com" target="_blank" rel="noopener noreferrer">
+              <Link className="btn btn-outline-light" href={ppdbUrl} target="_blank" rel="noopener noreferrer">
                 Informasi PPDB 2026/2027
               </Link>
             </div>
@@ -234,7 +240,7 @@ export default async function BerandaPage() {
               <h2>Penerimaan Peserta Didik Baru (PPDB)</h2>
               <p>Informasi jadwal tahapan, persyaratan administrasi, dan alur pendaftaran siswa baru.</p>
             </div>
-            <Link className="btn btn-gold btn-lg" href="https://sd.spmblampung.com" target="_blank" rel="noopener noreferrer">
+            <Link className="btn btn-gold btn-lg" href={ppdbUrl} target="_blank" rel="noopener noreferrer">
               Pelajari Alur PPDB
             </Link>
           </div>

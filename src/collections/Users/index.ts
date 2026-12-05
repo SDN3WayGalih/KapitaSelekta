@@ -14,8 +14,11 @@ export const Users: CollectionConfig = {
   },
   admin: {
     group: 'Pengaturan',
-    defaultColumns: ['name', 'email'],
-    useAsTitle: 'name',
+    defaultColumns: ['name', 'email', 'updatedAt'],
+    description:
+      'Akun yang bisa masuk ke panel admin. Klik "Tambah Baru" untuk membuat akun admin atau guru.',
+    listSearchableFields: ['name', 'email'],
+    useAsTitle: 'email',
   },
   auth: true,
   fields: [
@@ -23,6 +26,8 @@ export const Users: CollectionConfig = {
       name: 'name',
       type: 'text',
       label: 'Nama',
+      admin: { description: 'Nama yang tampil di dasbor, contoh: Admin Utama atau Bu Siti.' },
+      required: true,
     },
   ],
   timestamps: true,

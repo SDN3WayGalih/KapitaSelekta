@@ -394,12 +394,17 @@ export interface Category {
   createdAt: string;
 }
 /**
+ * Akun yang bisa masuk ke panel admin. Klik "Tambah Baru" untuk membuat akun admin atau guru.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
-  name?: string | null;
+  /**
+   * Nama yang tampil di dasbor, contoh: Admin Utama atau Bu Siti.
+   */
+  name: string;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1969,9 +1974,13 @@ export interface ProfilSekolah {
  */
 export interface Ppdb {
   id: number;
-  academicYear: string;
+  academicYear?: string | null;
   bannerTitle?: string | null;
   bannerDescription?: string | null;
+  /**
+   * Tombol "Informasi PPDB" di website mengarah ke alamat ini. Isi dengan alamat lengkap, contoh: https://sd.spmblampung.com
+   */
+  officialUrl?: string | null;
   steps?:
     | {
         title: string;
@@ -1993,7 +2002,6 @@ export interface Ppdb {
         id?: string | null;
       }[]
     | null;
-  officialUrl?: string | null;
   /**
    * File formulir yang dapat diunduh pengunjung (opsional).
    */
@@ -2147,6 +2155,7 @@ export interface PpdbSelect<T extends boolean = true> {
   academicYear?: T;
   bannerTitle?: T;
   bannerDescription?: T;
+  officialUrl?: T;
   steps?:
     | T
     | {
@@ -2168,7 +2177,6 @@ export interface PpdbSelect<T extends boolean = true> {
         requirement?: T;
         id?: T;
       };
-  officialUrl?: T;
   registrationForm?: T;
   updatedAt?: T;
   createdAt?: T;
