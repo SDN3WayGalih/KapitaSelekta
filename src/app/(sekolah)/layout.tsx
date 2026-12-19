@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   },
 }
 
+// Semua halaman publik (berita, galeri, profil, dst.) dirender ulang paling lambat tiap jam.
+// Tanpa ini, halaman yang gagal ambil data saat build (lalu memakai data dummy tanpa foto)
+// tersimpan selamanya di Vercel sampai ada deploy ulang.
+export const revalidate = 3600
+
 export default async function SekolahRootLayout({ children }: { children: React.ReactNode }) {
   // Ambil tautan PPDB sekali di layout agar topbar, navbar, dan footer memakai
   // alamat yang diatur admin (panel PPDB, field "Tautan Situs PPDB Resmi").
