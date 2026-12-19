@@ -417,6 +417,7 @@ export async function getBerita(limit = 9, useFallback = true): Promise<NewsItem
     const payload = await getClient()
     const { docs } = await payload.find({
       collection: 'posts',
+      depth: 1,
       draft: false,
       limit,
       overrideAccess: false,
@@ -435,9 +436,9 @@ export async function getBerita(limit = 9, useFallback = true): Promise<NewsItem
               : 'Berita',
         date: formatTanggalPenuh(post.publishedAt),
         excerpt: post.excerpt ?? undefined,
+        imageUrl: mediaUrl(post.heroImage, 'medium'),
         slug: post.slug ?? undefined,
         thumbClass: `thumb-${(i % 3) + 1}`,
-        imageUrl: mediaUrl(post.heroImage, 'medium'),
         title: post.title,
       }))
     }
@@ -464,6 +465,7 @@ export async function getBeritaBySlug(slug: string, useFallback = true): Promise
     const payload = await getClient()
     const { docs } = await payload.find({
       collection: 'posts',
+      depth: 1,
       draft: false,
       limit: 1,
       overrideAccess: false,
